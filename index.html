@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أذان المحنوي</title>
+<style>body{font-family:system-ui,sans-serif;max-width:32em;margin:3em auto;padding:0 1em;line-height:1.7;text-align:center;color:#1b2b2e}a{color:#1f6f78}pre{text-align:left;direction:ltr;white-space:pre-wrap;background:#f3f3f3;padding:1em;border-radius:6px}</style>
+</head>
+<body>
+<h1>أذان المحنوي</h1>
+<p id="msg">جارٍ فتح التطبيق…</p>
+<p><a id="go" href="https://omernour.blogspot.com/2026/12/al-mahnawi-adhan.html">افتح أذان المحنوي</a></p>
+<pre id="out" hidden></pre>
+<script>
+(function(){
+  var APP="https://omernour.blogspot.com/2026/12/al-mahnawi-adhan.html";
+  var CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vToT6UavHUVGNK8RbBi_n8aa3rq_nmQN0jdCwRs3D5FgboJifYm5d5ztAMDFvH55oAsEE3Bajv9psW7/pub?gid=1946259291&single=true&output=csv";
+  var q=new URLSearchParams(location.search);
+  if(q.has("test")){
+    var out=document.getElementById("out");out.hidden=false;document.getElementById("msg").textContent="فحص قراءة جدول المساجد";
+    fetch(CSV,{cache:"no-store"}).then(function(r){return r.text().then(function(t){out.textContent="OK "+r.status+"\n"+t.slice(0,400)})})
+      .catch(function(e){out.textContent="FAIL "+e});
+    return}
+  var m=(q.get("m")||"").replace(/\D/g,"").slice(0,6);
+  var url=APP+(m?"#msjd="+m:"");
+  document.getElementById("go").href=url;
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
