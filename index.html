@@ -33,10 +33,12 @@
   function go(est){if(done)return;done=true;var url=(est?EST:APP)+(m?"#msjd="+m:"");document.getElementById("go").href=url;location.replace(url)}
   if(!m){go(0);return}
   setTimeout(function(){go(0)},5000);
+  function estOf(code){try{var d=JSON.parse(decodeURIComponent(escape(atob(String(code||"").trim().slice(6)))));return d&&d.set&&+d.set.est===1?1:0}catch(e){return 0}}
+  fetch("/m/"+m+".json?v="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){go(estOf(j.code))}).catch(function(){
   fetch(CSV,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
     var rows=csvRows(t),est=0;
     for(var i=1;i<rows.length;i++){var x=rows[i];if((x[0]||"").trim()!==""&&+x[0]===+m){try{var d=JSON.parse(decodeURIComponent(escape(atob((x[2]||"").trim().slice(6)))));est=d&&d.set&&+d.set.est===1?1:0}catch(e){}break}}
-    go(est)}).catch(function(){go(0)});
+    go(est)}).catch(function(){go(0)})});
 })();
 </script>
 </body>
