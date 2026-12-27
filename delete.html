@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب حذف · Deletion request — Al-Mahnawi Adhan</title>
+<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:40em;margin:0 auto;padding:1.2em 1em 3em;line-height:1.8;color:#1b2b2e;background:#fff}
+a{color:#1f6f78}h1{font-size:1.45em;line-height:1.4;margin:.4em 0}h2{font-size:1.1em;margin:1.5em 0 .3em}p{margin:.4em 0}ul{margin:.3em 0;padding-inline-start:1.3em}
+.lg{text-align:end;font-size:.95em}.mut{color:#566;font-size:.92em}label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #9aa;border-radius:8px;font:inherit}textarea{min-height:5em}
+button{margin-top:14px;padding:12px 18px;border-radius:8px;border:1px solid #a33;background:#a33;color:#fff;font:inherit;font-weight:600}button:disabled{opacity:.6}
+.st{margin-top:12px;font-weight:600}.box{border:1px solid #cdd;border-radius:10px;padding:4px 14px 12px;margin:12px 0}
+section+section{border-top:1px solid #ccd;margin-top:2em;padding-top:1em}.one section[hidden]{display:none}.one section+section{border:0;margin:0;padding:0}</style>
+</head>
+<body>
+<section id="s-ar" lang="ar" dir="rtl">
+<p class="lg"><a href="#en" lang="en">English</a></p>
+<h1>طلب حذف مسجد وبيانات مسؤوله</h1>
+<p>تطبيق «أذان المحنوي: مواقيت الصلاة».</p>
+<p>إن كان التطبيق معك فاحذف في الحال: «مسجدي» ← «احذف مسجدي وبياناتي». وإلا فاملأ ما يلي.</p>
+<form class="box"><label>اسم المسجد ومدينته<input name="n" maxlength="120" required></label>
+<label>رقم المسجد إن عرفته<input name="id" maxlength="8" inputmode="numeric"></label>
+<label>وسيلة التواصل التي سجّلت بها<input name="c" maxlength="120" required></label>
+<label>رسالة (اختيارية)<textarea name="m" maxlength="600"></textarea></label>
+<button type="submit">أرسل طلب الحذف</button><div class="st" role="status"></div></form>
+<p>يُحذف المسجد إذا وافقت وسيلة التواصل ما سُجّل به، خلال ثلاثين يوماً. وقد تتواصل معك إدارة التطبيق للتحقق.</p>
+<p><b>يُحذف:</b> اسم المسجد وأوقاته وموقعه، ووسيلة تواصلك وطلباتك. <b>ويبقى:</b> رقم المسجد وحده، كي لا يُعطى لغيره، وقد تبقى نسخ سابقة في سجل التغييرات، كما في <a href="privacy#ar">سياسة الخصوصية</a>.</p>
+<p>والمصلّي لا حساب له ولا بيانات عندنا، فيكفيه حذف التطبيق من هاتفه.</p>
+<p>ولك أن تكتب إلى <a href="mailto:omeralmahnawi@gmail.com" dir="ltr">omeralmahnawi@gmail.com</a></p>
+</section>
+<section id="s-en" lang="en" dir="ltr">
+<p class="lg"><a href="#ar" lang="ar">العربية</a></p>
+<h1>Request deletion of a mosque and its admin's data</h1>
+<p>The app “Al-Mahnawi Adhan: Prayer Times”.</p>
+<p>If you still have the app, you can delete at once: “My mosque” → “Delete my mosque and my data”. Otherwise, fill in this form.</p>
+<form class="box"><label>Mosque name and city<input name="n" maxlength="120" required></label>
+<label>Mosque number, if you know it<input name="id" maxlength="8" inputmode="numeric"></label>
+<label>The contact you registered with<input name="c" maxlength="120" required></label>
+<label>Message (optional)<textarea name="m" maxlength="600"></textarea></label>
+<button type="submit">Send deletion request</button><div class="st" role="status"></div></form>
+<p>The mosque is deleted within thirty days if the contact matches the registered one. The app administration may contact you to verify the request.</p>
+<p><b>Deleted:</b> the mosque's name, times and location, your contact and your requests. <b>Kept:</b> only the mosque's number, so that it is not given to another. Earlier copies may remain in change histories, as explained in the <a href="privacy#en">privacy policy</a>.</p>
+<p>Worshippers have no account and we hold no data about them; removing the app from the phone is enough.</p>
+<p>You can also write to <a href="mailto:omeralmahnawi@gmail.com" dir="ltr">omeralmahnawi@gmail.com</a></p>
+</section>
+<script>function pick(){var h=location.hash,l=h.indexOf("#en")===0?"en":h.indexOf("#ar")===0?"ar":/^(ar|ur)/i.test(navigator.language||"")?"ar":"en";
+document.body.className="one";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+document.getElementById("s-ar").hidden=l!=="ar";document.getElementById("s-en").hidden=l!=="en"}
+pick();addEventListener("hashchange",function(){pick();scrollTo(0,0)});
+var T={ar:{w:"جارٍ الإرسال…",ok:"وصل طلبك إلى إدارة التطبيق.",busy:"كثرت الطلبات في هذه الساعة، فحاول بعد قليل.",no:"تعذّر الإرسال. حاول مرة أخرى، أو اكتب إلى البريد أدناه."},
+en:{w:"Sending…",ok:"Your request has reached the app administration.",busy:"Too many requests this hour. Please try again later.",no:"Could not send. Try again, or write to the email address below."}};
+document.querySelectorAll("form").forEach(function(f){var t=T[f.closest("section").lang],s=f.querySelector(".st"),b=f.querySelector("button");
+f.addEventListener("submit",function(e){e.preventDefault();var v=function(k){return f.elements[k].value.trim()};if(!v("n")||!v("c"))return;
+b.disabled=true;s.textContent=t.w;
+var id=v("id").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^0-9]/g,"");
+fetch("https://script.google.com/macros/s/AKfycbxuS3kK7_0SBj8wBntzm3qiY5PnMW6_vtwBUU2y5wLuTMFJ9EBZxzVueG8MFsiEG08fFw/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"dlr",n:v("n"),id:id,c:v("c"),m:v("m")})})
+.then(function(r){return r.json()}).then(function(r){if(r&&r.ok){f.reset();s.textContent=t.ok}else{s.textContent=r&&r.err==="busy"?t.busy:t.no;b.disabled=false}})
+.catch(function(){s.textContent=t.no;b.disabled=false})})});</script>
+</body>
+</html>
