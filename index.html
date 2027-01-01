@@ -15,12 +15,6 @@
 <script>
 (function(){
   var APP="https://omernour.blogspot.com/2026/12/al-mahnawi-adhan.html";
-  var EST="https://omernour.blogspot.com/2015/03/makkah-estimation-adhan.html";
-  function csvRows(t){var R=[],r=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];
-    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c==='"')q=true;else if(c===","){r.push(f);f=""}
-    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);R.push(r);r=[];f=""}else f+=c}
-    if(f!==""||r.length){r.push(f);R.push(r)}return R}
   var CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vToT6UavHUVGNK8RbBi_n8aa3rq_nmQN0jdCwRs3D5FgboJifYm5d5ztAMDFvH55oAsEE3Bajv9psW7/pub?gid=1946259291&single=true&output=csv";
   var q=new URLSearchParams(location.search);
   if(q.has("test")){
@@ -29,16 +23,7 @@
       .catch(function(e){out.textContent="FAIL "+e});
     return}
   var m=(q.get("m")||"").replace(/\D/g,"").slice(0,6);
-  var done=false;
-  function go(est){if(done)return;done=true;var url=(est?EST:APP)+(m?"#msjd="+m:"");document.getElementById("go").href=url;location.replace(url)}
-  if(!m){go(0);return}
-  setTimeout(function(){go(0)},5000);
-  function estOf(code){try{var d=JSON.parse(decodeURIComponent(escape(atob(String(code||"").trim().slice(6)))));return d&&d.set&&+d.set.est===1?1:0}catch(e){return 0}}
-  fetch("/m/"+m+".json?v="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){go(estOf(j.code))}).catch(function(){
-  fetch(CSV,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-    var rows=csvRows(t),est=0;
-    for(var i=1;i<rows.length;i++){var x=rows[i];if((x[0]||"").trim()!==""&&+x[0]===+m){try{var d=JSON.parse(decodeURIComponent(escape(atob((x[2]||"").trim().slice(6)))));est=d&&d.set&&+d.set.est===1?1:0}catch(e){}break}}
-    go(est)}).catch(function(){go(0)})});
+  var url=APP+(m?"#msjd="+m:"");document.getElementById("go").href=url;location.replace(url);
 })();
 </script>
 </body>
